@@ -26,8 +26,8 @@ try {
   const dependencies = {
     'dsh-plugin-chatgpt': `file:${candidate}`,
     '@deepseek-ai/cordis': '4.1.0',
-    '@deepseek-ai/dsh-llm': '0.2.2-rc.3',
-    '@deepseek-ai/dsh-typert-protocol': '0.2.2-rc.3',
+    '@deepseek-ai/dsh-llm': '0.4.0-rc.2',
+    '@deepseek-ai/dsh-typert-protocol': '0.4.0-rc.2',
     '@deepseek-ai/schemastery': '3.19.0',
   }
   await writeFile(join(temporary, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies }))
@@ -50,7 +50,7 @@ try {
     assert.deepEqual(contentCapabilities.imageInputRoles, ['user', 'tool'])
   `)
   execFileSync(process.execPath, [check], { cwd: temporary, stdio: 'inherit' })
-  console.log('PASS: exact candidate installed and imported with real Cordis 4.1.0, Schemastery 3.19.0 and DSH 0.2.2-rc.3 peers')
+  console.log('PASS: exact candidate installed and imported with real Cordis 4.1.0, Schemastery 3.19.0 and DSH 0.4.0-rc.2 peers')
 } finally {
   await rm(temporary, { recursive: true, force: true })
 }
